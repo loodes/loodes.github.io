@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Order Ayam Loodes</title><meta name="description" content="Pesan Ayam Loodes. Porsi nampol, auto ludes. Mulai Rp13.000.">
+<meta property="og:title" content="Order Ayam Loodes"><meta property="og:description" content="Porsi nampol, auto ludes. Mulai Rp13.000, gratis ongkir area Monang Maning."><meta property="og:image" content="https://loodes.github.io/logo.png">
+<link rel="icon" href="logo.png">
+<style>
+:root{--biru:#0a3fb5;--tua:#062a7d;--kuning:#ffd60a;--merah:#e3202b}
+*{box-sizing:border-box}body{margin:0;background:var(--biru);color:#fff;font:16px/1.45 system-ui,"Segoe UI",Roboto,sans-serif;padding-bottom:104px}
+main{max-width:520px;margin:auto;padding:16px}header{text-align:center}header img{width:168px}
+h2{font-size:18px;margin:26px 0 10px;color:var(--kuning)}.info{background:var(--tua);border-radius:12px;padding:10px 14px;font-size:14px;text-align:center}
+.menu{display:flex;gap:12px;align-items:center;background:#fff;color:#13204a;border-radius:16px;padding:10px;margin-bottom:10px}
+.foto{flex:none;width:76px;height:76px;position:relative}.foto img{width:76px;height:76px;border-radius:50%;object-fit:cover}.foto.dua img{width:54px;height:54px;position:absolute;top:0;left:0;border:2px solid #fff}.foto.dua img+img{top:22px;left:22px}
+.isi{flex:1;min-width:0}.isi b{display:block;line-height:1.25}.isi small{color:#b3121c;font-weight:700}.harga{font-weight:800;color:var(--biru)}.harga s{color:#66708f;font-weight:500;font-size:14px;margin-right:6px}
+.jml{display:flex;align-items:center;gap:4px}.jml button{width:44px;height:44px;border:0;border-radius:12px;background:var(--kuning);color:#13204a;font-size:22px;font-weight:800;cursor:pointer}.jml output{min-width:24px;text-align:center;font-weight:800}
+label{display:block;margin:0 0 12px;font-weight:600;font-size:15px}input,select,textarea{width:100%;margin-top:5px;padding:12px;border:2px solid transparent;border-radius:12px;font:inherit;background:#fff;color:#13204a}
+:focus-visible{outline:3px solid var(--kuning);outline-offset:2px}.duo{display:grid;grid-template-columns:1fr 1fr;gap:12px}.jebak{position:absolute;left:-9999px}
+.bawah{position:fixed;inset:auto 0 0;background:var(--tua);padding:12px 16px calc(12px + env(safe-area-inset-bottom))}.bawah div{max-width:488px;margin:auto;display:flex;gap:14px;align-items:center}.bawah span{flex:1;font-size:13px}.bawah strong{display:block;font-size:22px;color:var(--kuning)}
+.tombol{border:0;border-radius:14px;background:var(--merah);color:#fff;font:800 17px system-ui,sans-serif;padding:15px 22px;cursor:pointer;text-decoration:none;display:inline-block}.tombol:disabled{opacity:.55}.wa{background:#0b7a3b}
+#pesan{color:#fff;background:#b3121c;border-radius:12px;padding:10px 14px;margin-top:12px}#selesai{text-align:center;padding-top:24px;outline:0}#selesai pre{white-space:pre-wrap;text-align:left;background:#fff;color:#13204a;border-radius:14px;padding:14px;font:inherit}.rek{background:#fff;color:#13204a;border-radius:16px;padding:4px 16px;margin:0 0 16px}.rek p{margin:0;padding:14px 0}.rek p+p{border-top:1px solid #d5dbec}.rek b{display:block;font-size:28px;line-height:1.3;color:var(--biru)}.rek button{display:block;width:100%;min-height:46px;margin-top:10px;border:0;border-radius:12px;background:var(--kuning);color:#13204a;font:700 16px system-ui,sans-serif;cursor:pointer}[hidden]{display:none!important}
+</style></head><body><main>
+<header><img src="logo.png" alt="Ayam Loodes: porsi nampol, auto ludes" width="168"></header>
+<form id="f">
+<p class="info">Pesan minimal <b>24 jam sebelumnya</b>. Gratis ongkir area Monang Maning.</p>
+<h2>1. Pilih menunya</h2><div id="menu"></div>
+<h2>2. Kapan dan ke mana?</h2>
+<div class="duo"><label>Tanggal<input type="date" name="tgl" required></label><label>Jam<select name="jam" required></select></label></div>
+<label>Cara terima<select name="cara"><option>Diantar</option><option>Ambil sendiri</option></select></label>
+<label id="lblAlamat">Alamat lengkap dan patokan<textarea name="alamat" rows="2" maxlength="200" autocomplete="street-address" required></textarea></label>
+<h2>3. Data pemesan</h2>
+<label>Nama<input name="nama" maxlength="50" autocomplete="name" required></label>
+<label>Nomor WhatsApp<input name="wa" type="tel" inputmode="tel" maxlength="20" autocomplete="tel" placeholder="08xxxxxxxxxx" required></label>
+<label>Catatan (boleh kosong)<input name="catatan" maxlength="150" placeholder="Contoh: sambal dipisah"></label>
+<input class="jebak" name="situs" tabindex="-1" autocomplete="off" aria-hidden="true">
+<p class="info">Nama, nomor, dan alamat hanya dipakai untuk mengurus pesanan ini.</p>
+<p id="pesan" role="alert" hidden></p>
+<div class="bawah"><div><span>Total<strong id="total">Rp0</strong></span><button class="tombol" id="kirim">Pesan sekarang</button></div></div>
+</form>
+<section id="selesai" hidden tabindex="-1"><h1>Transfer dulu, ya</h1><p>Setelah transfer, tekan tombol hijau, lalu <b>lampirkan foto bukti transfer</b> di chat WhatsApp. Pesanan kami proses setelah buktinya masuk.</p><div class="rek"><p>Total transfer<b id="bayar"></b><button type="button" data-salin="bayar">Salin jumlah</button></p><p>BCA (Bank Central Asia)<b id="norek">6955003423</b>a.n. Suko Kemal Firdaus<button type="button" data-salin="norek">Salin nomor rekening</button></p></div><a class="tombol wa" id="wa" target="_blank" rel="noopener">Sudah transfer, kirim ke WhatsApp</a><p class="info" id="ingat" role="status" hidden><b>Jangan lupa foto bukti transfernya.</b> Lampirkan di chat WhatsApp Ayam Loodes, ya. Kalau sudah terkirim, tunggu konfirmasi dari kami.</p><h2>Pesananmu</h2><pre id="ringkas"></pre><button class="tombol" type="button" id="ulang">Ubah atau pesan lagi</button></section>
+</main><script>
+const URL_ORDER='https://script.google.com/macros/s/AKfycbyhjg14JXV6E2F2klk-ptoge8Ma4jGoIForSSx9IgofKsvaW3DYXll8qqa8tXpL4D_7ZQ/exec';                     // URL /exec Apps Script. Kosong = pesanan lewat WhatsApp saja
+const WA='6287761566952';
+const BUKA='2027-01-01';                // tanggal pertama PO dibuka (samakan dengan BUKA di Apps Script)
+const MENU=[['p1','Paket 1','Ayam Goreng Bawang Putih',15000,0,'b'],['p2','Paket 2','Ayam Geprek Crispy',13000,0,'g'],['d1','Duet 1','2x Ayam Goreng Bawang Putih',25000,30000,'bb'],['d2','Duet 2','2x Ayam Geprek Crispy',20000,26000,'gg'],['d3','Duet 3','Bawang Putih + Geprek Crispy',23000,28000,'bg']];
+const $=q=>document.querySelector(q),f=$('#f'),J={},rp=n=>'Rp'+n.toLocaleString('id-ID'),gbr={b:'bawang.jpg',g:'geprek.jpg'};
+$('#menu').innerHTML=MENU.map(([k,n,i,h,c,g])=>`<div class="menu"><div class="foto ${g[1]?'dua':''}">${[...g].map(x=>`<img src="${gbr[x]}" alt="">`).join('')}</div><div class="isi"><small>${n}</small><b>${i}</b><span class="harga">${c?`<s>${rp(c)}</s>`:''}${rp(h)}</span></div><div class="jml"><button type="button" data-k="${k}" data-d="-1" aria-label="Kurangi ${n}">−</button><output id="o-${k}" aria-label="Jumlah ${n}">0</output><button type="button" data-k="${k}" data-d="1" aria-label="Tambah ${n}">+</button></div></div>`).join('');
+const total=()=>MENU.reduce((a,m)=>a+m[3]*(J[m[0]]||0),0);
+$('#menu').onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k;J[k]=Math.min(50,Math.max(0,(J[k]||0)+ +b.dataset.d));$('#o-'+k).textContent=J[k];$('#total').textContent=rp(total())};
+// tanggal & jam: minimal 24 jam dari sekarang, jam layanan 11.00-17.00 WITA
+const wita=ms=>new Date(ms+8*36e5).toISOString(),JAM=[11,12,13,14,15,16,17];
+const bisa=(t,j)=>Date.parse(`${t}T${j}:00:00+08:00`)>=Date.now()+864e5;
+function isiJam(){const a=JAM.filter(j=>bisa(f.tgl.value,j));f.jam.innerHTML=a.map(j=>`<option>${j}.00</option>`).join('')}
+let t0=wita(Date.now()+864e5).slice(0,10);if(!bisa(t0,17))t0=wita(Date.now()+2*864e5).slice(0,10);if(t0<BUKA)t0=BUKA;f.tgl.min=t0;f.tgl.value=t0;f.tgl.onchange=isiJam;isiJam();
+f.cara.onchange=()=>{const a=f.cara.value=='Diantar';$('#lblAlamat').hidden=!a;f.alamat.required=a};
+const salah=s=>{$('#pesan').textContent=s;$('#pesan').hidden=!s;if(s)$('#pesan').scrollIntoView({block:'center'})};
+f.onsubmit=async e=>{e.preventDefault();salah('');
+ if(!total())return salah('Pilih menunya dulu ya, minimal satu.');
+ if(!/^(\+?62|0)8\d{7,11}$/.test(f.wa.value.replace(/[\s-]/g,'')))return salah('Nomor WhatsApp belum benar. Contoh: 081234567890');
+ if(!f.jam.value)return salah('Tanggal itu sudah tidak bisa. Pilih tanggal lain ya.');
+ const d=new URLSearchParams(new FormData(f));if(f.cara.value!='Diantar')d.set('alamat','');MENU.forEach(m=>d.set(m[0],J[m[0]]||0));
+ const teks=MENU.filter(m=>J[m[0]]).map(m=>`${J[m[0]]}x ${m[1]} (${m[2]})`).join('\n')+`\nTotal: ${rp(total())}\n\nUntuk: ${f.tgl.value.split('-').reverse().join('-')} jam ${f.jam.value}\n${f.cara.value}${d.get('alamat')?': '+d.get('alamat'):''}\nNama: ${f.nama.value}`+(f.catatan.value?`\nCatatan: ${f.catatan.value}`:'');
+ $('#kirim').disabled=true;$('#kirim').textContent='Mengirim…';let no='';
+ if(URL_ORDER)try{const r=await(await fetch(URL_ORDER,{method:'POST',body:d,signal:AbortSignal.timeout(20000)})).json();if(r.ok)no=r.no;else if(r.pesan){$('#kirim').disabled=false;$('#kirim').textContent='Pesan sekarang';return salah(r.pesan)}}catch(x){}
+ const o={no,hp:f.wa.value,bayar:rp(total()),teks,wa:`https://wa.me/${WA}?text=`+encodeURIComponent(`Halo Ayam Loodes, saya mau pesan${no?' ('+no+')':''}:\n\n${teks}\n\nSaya sudah transfer ${rp(total())} ke BCA a.n. Suko Kemal Firdaus. Ini bukti transfernya:`)};
+ try{sessionStorage.setItem('order',JSON.stringify(o))}catch(x){}tampil(o)};
+// disimpan supaya pesanan tidak hilang saat pembeli pindah ke aplikasi bank dan halaman dimuat ulang
+function tampil(o){$('#bayar').textContent=o.bayar;$('#ringkas').textContent=o.teks;$('#wa').href=o.wa;$('#wa').onclick=()=>{$('#ingat').hidden=false;if(URL_ORDER&&o.no)navigator.sendBeacon(URL_ORDER,new URLSearchParams({aksi:'klaim',no:o.no,wa:o.hp}))};f.hidden=true;$('#selesai').hidden=false;$('#selesai').focus();scrollTo(0,0)}
+try{const o=JSON.parse(sessionStorage.getItem('order'));if(o)tampil(o)}catch(x){}
+$('#ulang').onclick=()=>{try{sessionStorage.removeItem('order')}catch(x){}location.reload()};
+$('#selesai').onclick=async e=>{const b=e.target.closest('[data-salin]');if(!b)return;const el=$('#'+b.dataset.salin),lama=b.textContent;try{await navigator.clipboard.writeText(el.textContent.replace(/\D/g,''));b.textContent='Tersalin'}catch(x){getSelection().selectAllChildren(el);b.textContent='Tekan lama angkanya untuk menyalin'}setTimeout(()=>b.textContent=lama,2500)};
+</script></body></html>
