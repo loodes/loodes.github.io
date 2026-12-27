@@ -23,7 +23,7 @@ const TAHAP=[['Cek bayar',['Belum transfer','Bilang sudah transfer'],'Cocokkan d
 const MAJU={'Belum transfer':['Uang sudah masuk','Lunas'],'Bilang sudah transfer':['Uang sudah masuk','Lunas'],'Lunas':['Sudah jadi','Siap'],'Siap':['Sudah diterima pelanggan','Selesai']},MUNDUR={'Lunas':'Bilang sudah transfer','Siap':'Lunas','Selesai':'Siap','Batal':'Belum transfer'};
 const $=q=>document.querySelector(q),rp=n=>'Rp'+Number(n).toLocaleString('id-ID'),aman=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const hari=t=>new Date(...t.split('-').map((x,i)=>x-(i==1))).toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long'});
-const URL_DATA='https://script.google.com/macros/s/AKfycbyhjg14JXV6E2F2klk-ptoge8Ma4jGoIForSSx9IgofKsvaW3DYXll8qqa8tXpL4D_7ZQ/exec';let kunci=new URLSearchParams(location.hash.slice(1)).get('k'),D=[],tab=0,tgl='',sibuk=0;
+const URL_DATA='https://script.google.com/macros/s/AKfycbyhjg14JXV6E2F2klk-ptoge8Ma4jGoIForSSx9IgofKsvaW3DYXll8qqa8tXpL4D_7ZQ/exec';let kunci=location.hash.replace(/^#(k=)?/,''),D=[],tab=0,tgl='',sibuk=0;
 try{if(kunci)localStorage.setItem('kunci',kunci);else kunci=localStorage.getItem('kunci')}catch(x){}
 const salah=s=>{$('#gagal').textContent=s;$('#gagal').hidden=!s},info=s=>{$('#contoh').textContent=s;$('#contoh').hidden=!s};
 const sebab=e=>({kunci:'Link ini tidak lengkap atau sudah diganti. Minta link Dapur yang terbaru.',berubah:'Pesanan ini baru saja diubah dari HP lain. Cek lagi tahapnya.'}[e&&e.pesan]||'Belum tersambung. Cek internet, lalu tekan Muat ulang.');
