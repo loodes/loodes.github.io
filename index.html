@@ -8,7 +8,7 @@
 *{box-sizing:border-box}body{margin:0;background:var(--biru);color:#fff;font:16px/1.45 system-ui,"Segoe UI",Roboto,sans-serif;padding-bottom:104px}
 main{max-width:520px;margin:auto;padding:16px}header{text-align:center}header img{width:168px}
 h2{font-size:18px;margin:26px 0 10px;color:var(--kuning)}.info{background:var(--tua);border-radius:12px;padding:10px 14px;font-size:14px;text-align:center}
-h3{font-size:16px;margin:18px 0 8px}h3 small{display:block;font-size:14px;font-weight:500}.menu{display:flex;gap:12px;align-items:center;background:#fff;color:#13204a;border-radius:16px;padding:10px;margin-bottom:10px}
+.beku{opacity:.4}h3{font-size:16px;margin:18px 0 8px}h3 small{display:block;font-size:14px;font-weight:500}.menu{display:flex;gap:12px;align-items:center;background:#fff;color:#13204a;border-radius:16px;padding:10px;margin-bottom:10px}
 .foto{flex:none;width:76px;height:76px;position:relative}.foto img{width:76px;height:76px;border-radius:50%;object-fit:cover}.foto.dua img{width:54px;height:54px;position:absolute;top:0;left:0;border:2px solid #fff}.foto.dua img+img{top:22px;left:22px}
 .isi{flex:1;min-width:0}.isi b{display:block;line-height:1.25}.isi small{color:#b3121c;font-weight:700}.harga{font-weight:800;color:var(--biru)}.harga s{color:#66708f;font-weight:500;font-size:14px;margin-right:6px}
 .jml{display:flex;align-items:center;gap:4px}.jml button{width:44px;height:44px;border:0;border-radius:12px;background:var(--kuning);color:#13204a;font-size:22px;font-weight:800;cursor:pointer}.jml output{min-width:24px;text-align:center;font-weight:800}
@@ -50,15 +50,19 @@ $('#menu').innerHTML=MENU.map(([k,n,i,h,c,g])=>`${JUDUL[k]?`<h3>${JUDUL[k][0]}<s
 const total=()=>MENU.reduce((a,m)=>a+m[3]*(J[m[0]]||0),0);
 $('#menu').onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k;J[k]=Math.min(50,Math.max(0,(J[k]||0)+ +b.dataset.d));$('#o-'+k).textContent=J[k];$('#total').textContent=rp(total())};
 // tanggal & jam: minimal 24 jam dari sekarang, jam layanan 11.00-17.00 WITA
-const wita=ms=>new Date(ms+8*36e5).toISOString(),JAM=[11,12,13,14,15,16,17];let TUTUP=[];
+const wita=ms=>new Date(ms+8*36e5).toISOString(),JAM=[11,12,13,14,15,16,17];let TUTUP=['2027-01-01'],siap=false;   // cadangan kalau daftar tanggal penuh gagal dimuat
+
 const bisa=(t,j)=>t>=BUKA&&!TUTUP.includes(t)&&Date.parse(`${t}T${j}:00:00+08:00`)>=Date.now()+864e5;
-function isiJam(){const a=JAM.filter(j=>bisa(f.tgl.value,j));f.jam.innerHTML=a.map(j=>`<option>${j}.00</option>`).join('');$('#tglPenuh').hidden=!TUTUP.includes(f.tgl.value)}
-let t0=wita(Date.now()+864e5).slice(0,10);if(!bisa(t0,17))t0=wita(Date.now()+2*864e5).slice(0,10);if(t0<BUKA)t0=BUKA;f.tgl.min=t0;f.tgl.value=t0;f.tgl.onchange=isiJam;isiJam();
-// tanggal penuh diatur dari Dapur; kalau gagal dimuat, skrip tetap menolak saat pesanan dikirim
-fetch(URL_ORDER,{method:'POST',body:new URLSearchParams({aksi:'penuh'})}).then(r=>r.json()).then(r=>{TUTUP=(r.tutup||[]).filter(t=>t>=t0);if(!TUTUP.length)return;
- $('#penuh').innerHTML='<b>Sudah penuh: '+TUTUP.map(t=>new Date(t).toLocaleDateString('id-ID',{day:'numeric',month:'long',timeZone:'UTC'})).join(', ')+'.</b><br>Silakan pilih tanggal lain, ya Kakak.';$('#penuh').hidden=false;
- if(f.tgl.value==t0)while(TUTUP.includes(f.tgl.value))f.tgl.value=new Date(Date.parse(f.tgl.value)+864e5).toISOString().slice(0,10);
- if(f.tgl.value!=t0||TUTUP.includes(t0)){const j=f.jam.value;isiJam();if([...f.jam.options].some(x=>x.value==j))f.jam.value=j}}).catch(()=>{});
+// tanggal penuh atau lewat: menu dan tombol pesan beku sampai tanggalnya diganti
+function isiJam(){const a=JAM.filter(j=>bisa(f.tgl.value,j)),x=siap&&!a.length;f.jam.innerHTML=a.map(j=>`<option>${j}.00</option>`).join('');
+ $('#tglPenuh').innerHTML=(!f.tgl.value?'<b>Tanggalnya belum dipilih.</b> Pilih tanggal':TUTUP.includes(f.tgl.value)?'<b>Tanggal itu sudah penuh, tidak bisa dipesan.</b> Pilih tanggal lain':'<b>Tanggal itu sudah tidak bisa dipesan.</b> Pilih tanggal lain')+' supaya bisa lanjut ya.';$('#tglPenuh').hidden=!x;
+ $('#menu').classList.toggle('beku',x);document.querySelectorAll('#menu button').forEach(b=>b.disabled=x);
+ $('#kirim').disabled=x||!siap;$('#kirim').textContent=!siap?'Memuat tanggal…':x?'Ganti tanggal dulu':'Pesan sekarang'}
+let t0=wita(Date.now()+864e5).slice(0,10);if(!bisa(t0,17))t0=wita(Date.now()+2*864e5).slice(0,10);if(t0<BUKA)t0=BUKA;f.tgl.min=t0;f.tgl.onchange=isiJam;isiJam();
+// tanggal penuh diatur dari Dapur; tanggal baru diisi setelah daftarnya dimuat. Kalau gagal dimuat, skrip tetap menolak saat pesanan dikirim
+fetch(URL_ORDER,{method:'POST',body:new URLSearchParams({aksi:'penuh'}),signal:AbortSignal.timeout(12000)}).then(r=>r.json()).then(r=>{TUTUP=(r.tutup||[]).filter(t=>t>=t0);if(!TUTUP.length)return;
+ $('#penuh').innerHTML='<b>Sudah penuh: '+TUTUP.map(t=>new Date(t).toLocaleDateString('id-ID',{day:'numeric',month:'long',timeZone:'UTC'})).join(', ')+'.</b><br>Silakan pilih tanggal lain, ya Kakak.';$('#penuh').hidden=false}).catch(()=>{}).finally(()=>{siap=true;
+ if(!f.tgl.value){let t=t0;while(TUTUP.includes(t))t=new Date(Date.parse(t)+864e5).toISOString().slice(0,10);f.tgl.value=t}isiJam()});
 f.cara.onchange=()=>{const a=f.cara.value=='Diantar';$('#lblAlamat').hidden=!a;f.alamat.required=a};
 const salah=s=>{$('#pesan').textContent=s;$('#pesan').hidden=!s;if(s)$('#pesan').scrollIntoView({block:'center'})};
 f.onsubmit=async e=>{e.preventDefault();salah('');
@@ -68,7 +72,7 @@ f.onsubmit=async e=>{e.preventDefault();salah('');
  const d=new URLSearchParams(new FormData(f));if(f.cara.value!='Diantar')d.set('alamat','');MENU.forEach(m=>d.set(m[0],J[m[0]]||0));
  const teks=MENU.filter(m=>J[m[0]]).map(m=>`${J[m[0]]}x ${m[1]} (${m[2]})`).join('\n')+`\nTotal: ${rp(total())}\n\nUntuk: ${f.tgl.value.split('-').reverse().join('-')} jam ${f.jam.value}\n${f.cara.value}${d.get('alamat')?': '+d.get('alamat'):''}\nNama: ${f.nama.value}`+(f.catatan.value?`\nCatatan: ${f.catatan.value}`:'');
  $('#kirim').disabled=true;$('#kirim').textContent='Mengirim…';let no='';
- if(URL_ORDER)try{const r=await(await fetch(URL_ORDER,{method:'POST',body:d,signal:AbortSignal.timeout(20000)})).json();if(r.ok)no=r.no;else if(r.pesan){$('#kirim').disabled=false;$('#kirim').textContent='Pesan sekarang';return salah(r.pesan)}}catch(x){}
+ if(URL_ORDER)try{const r=await(await fetch(URL_ORDER,{method:'POST',body:d,signal:AbortSignal.timeout(20000)})).json();if(r.ok)no=r.no;else if(r.pesan){$('#kirim').disabled=false;$('#kirim').textContent='Pesan sekarang';if(r.pesan.includes('penuh')){TUTUP.push(f.tgl.value);isiJam()}return salah(r.pesan)}}catch(x){}
  const cash=f.bayar.value=='Cash',o={no,cash,hp:f.wa.value,bayar:rp(total()),teks,wa:`https://wa.me/${WA}?text=`+encodeURIComponent(`Halo Ayam Loodes, saya mau pesan${no?' ('+no+')':''}:\n\n${teks}\n\n${cash?`Bayar: COD, cash ${rp(total())} saat pesanan diterima.`:`Saya sudah transfer ${rp(total())} ke BCA a.n. Suko Kemal Firdaus. Ini bukti transfernya:`}`)};
  try{sessionStorage.setItem('order',JSON.stringify(o))}catch(x){}tampil(o)};
 // disimpan supaya pesanan tidak hilang saat pembeli pindah ke aplikasi bank dan halaman dimuat ulang
