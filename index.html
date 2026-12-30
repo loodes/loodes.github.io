@@ -30,7 +30,7 @@ label{display:block;margin:0 0 12px;font-weight:600;font-size:15px}input,select,
 <h2>3. Data pemesan</h2>
 <label>Nama<input name="nama" maxlength="50" autocomplete="name" required></label>
 <label>Nomor WhatsApp<input name="wa" type="tel" inputmode="tel" maxlength="20" autocomplete="tel" placeholder="08xxxxxxxxxx" required></label>
-<label>Catatan (boleh kosong)<input name="catatan" maxlength="150" placeholder="Contoh: sambal dipisah"></label>
+<label>Catatan (boleh kosong)<input name="catatan" maxlength="150" placeholder="Contoh: ala carte pakai saus tomat"></label>
 <h2>4. Cara bayar</h2>
 <label>Pilih pembayaran<select name="bayar"><option value="Transfer">Transfer BCA sekarang</option><option value="Cash">COD: cash saat pesanan diterima</option></select></label>
 <input class="jebak" name="situs" tabindex="-1" autocomplete="off" aria-hidden="true">
@@ -44,7 +44,7 @@ const URL_ORDER='https://script.google.com/macros/s/AKfycbyhjg14JXV6E2F2klk-ptog
 const WA='6287761566952';
 const BUKA='2027-01-01';                // tanggal pertama PO dibuka (samakan dengan BUKA di Apps Script)
 const MENU=[['p1','Paket 1','Ayam Goreng Bawang Putih',15000,0,'b'],['p2','Paket 2','Ayam Geprek Crispy',13000,0,'g'],['d1','Duet 1','2x Ayam Goreng Bawang Putih',25000,30000,'bb'],['d2','Duet 2','2x Ayam Geprek Crispy',20000,26000,'gg'],['d3','Duet 3','Bawang Putih + Geprek Crispy',23000,28000,'bg'],['a1','Ala carte 1','Ayam Goreng Bawang Putih saja',12000,0,'x'],['a2','Ala carte 2','Ayam Geprek Crispy saja',10000,0,'y']];
-const JUDUL={p1:['Paket lengkap','Dengan nasi, timun, dan sambal.'],d1:['Paket promo','Harga promo bisa berubah sewaktu-waktu.'],a1:['Ala carte','Ayam saja, tanpa nasi, timun, dan sambal.']};
+const JUDUL={p1:['Paket lengkap','Dengan nasi, timun, dan sambal.'],d1:['Paket promo','Harga promo bisa berubah sewaktu-waktu.'],a1:['Ala carte','Tanpa nasi dan timun. Sudah dapat sambal, saus sambal, atau saus tomat. Tulis pilihannya di Catatan ya.']};
 const $=q=>document.querySelector(q),f=$('#f'),J={},rp=n=>'Rp'+n.toLocaleString('id-ID'),gbr={b:'bawang.jpg',g:'geprek.jpg',x:'bawang-saja.jpg',y:'geprek-saja.jpg'};
 $('#menu').innerHTML=MENU.map(([k,n,i,h,c,g])=>`${JUDUL[k]?`<h3>${JUDUL[k][0]}<small>${JUDUL[k][1]}</small></h3>`:''}<div class="menu"><div class="foto ${g[1]?'dua':''}">${[...g].map(x=>`<img src="${gbr[x]}" alt="">`).join('')}</div><div class="isi"><small>${n}</small><b>${i}</b><span class="harga">${c?`<s>${rp(c)}</s>`:''}${rp(h)}</span></div><div class="jml"><button type="button" data-k="${k}" data-d="-1" aria-label="Kurangi ${n}">−</button><output id="o-${k}" aria-label="Jumlah ${n}">0</output><button type="button" data-k="${k}" data-d="1" aria-label="Tambah ${n}">+</button></div></div>`).join('');
 const total=()=>MENU.reduce((a,m)=>a+m[3]*(J[m[0]]||0),0);
