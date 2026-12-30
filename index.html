@@ -1,14 +1,14 @@
 <!doctype html>
 <html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Order Ayam Loodes</title><meta name="description" content="Pesan Ayam Loodes. Porsi nampol, auto ludes. Mulai Rp13.000.">
-<meta property="og:title" content="Order Ayam Loodes"><meta property="og:description" content="Porsi nampol, auto ludes. Mulai Rp13.000, gratis ongkir area Monang Maning."><meta property="og:image" content="https://loodes.github.io/logo-biru.jpg"><meta property="og:image:width" content="900"><meta property="og:image:height" content="900"><meta property="og:url" content="https://loodes.github.io/">
+<title>Order Ayam Loodes</title><meta name="description" content="Pesan Ayam Loodes. Porsi nampol, auto ludes. Paket mulai Rp13.000.">
+<meta property="og:title" content="Order Ayam Loodes"><meta property="og:description" content="Porsi nampol, auto ludes. Paket mulai Rp13.000, gratis ongkir area Monang Maning."><meta property="og:image" content="https://loodes.github.io/logo-biru.jpg"><meta property="og:image:width" content="900"><meta property="og:image:height" content="900"><meta property="og:url" content="https://loodes.github.io/">
 <link rel="icon" href="logo.png">
 <style>
 :root{--biru:#0a3fb5;--tua:#062a7d;--kuning:#ffd60a;--merah:#e3202b}
 *{box-sizing:border-box}body{margin:0;background:var(--biru);color:#fff;font:16px/1.45 system-ui,"Segoe UI",Roboto,sans-serif;padding-bottom:104px}
 main{max-width:520px;margin:auto;padding:16px}header{text-align:center}header img{width:168px}
 h2{font-size:18px;margin:26px 0 10px;color:var(--kuning)}.info{background:var(--tua);border-radius:12px;padding:10px 14px;font-size:14px;text-align:center}
-.menu{display:flex;gap:12px;align-items:center;background:#fff;color:#13204a;border-radius:16px;padding:10px;margin-bottom:10px}
+h3{font-size:16px;margin:18px 0 8px}h3 small{display:block;font-size:14px;font-weight:500}.menu{display:flex;gap:12px;align-items:center;background:#fff;color:#13204a;border-radius:16px;padding:10px;margin-bottom:10px}
 .foto{flex:none;width:76px;height:76px;position:relative}.foto img{width:76px;height:76px;border-radius:50%;object-fit:cover}.foto.dua img{width:54px;height:54px;position:absolute;top:0;left:0;border:2px solid #fff}.foto.dua img+img{top:22px;left:22px}
 .isi{flex:1;min-width:0}.isi b{display:block;line-height:1.25}.isi small{color:#b3121c;font-weight:700}.harga{font-weight:800;color:var(--biru)}.harga s{color:#66708f;font-weight:500;font-size:14px;margin-right:6px}
 .jml{display:flex;align-items:center;gap:4px}.jml button{width:44px;height:44px;border:0;border-radius:12px;background:var(--kuning);color:#13204a;font-size:22px;font-weight:800;cursor:pointer}.jml output{min-width:24px;text-align:center;font-weight:800}
@@ -43,9 +43,10 @@ label{display:block;margin:0 0 12px;font-weight:600;font-size:15px}input,select,
 const URL_ORDER='https://script.google.com/macros/s/AKfycbyhjg14JXV6E2F2klk-ptoge8Ma4jGoIForSSx9IgofKsvaW3DYXll8qqa8tXpL4D_7ZQ/exec';                     // URL /exec Apps Script. Kosong = pesanan lewat WhatsApp saja
 const WA='6287761566952';
 const BUKA='2027-01-01';                // tanggal pertama PO dibuka (samakan dengan BUKA di Apps Script)
-const MENU=[['p1','Paket 1','Ayam Goreng Bawang Putih',15000,0,'b'],['p2','Paket 2','Ayam Geprek Crispy',13000,0,'g'],['d1','Duet 1','2x Ayam Goreng Bawang Putih',25000,30000,'bb'],['d2','Duet 2','2x Ayam Geprek Crispy',20000,26000,'gg'],['d3','Duet 3','Bawang Putih + Geprek Crispy',23000,28000,'bg']];
-const $=q=>document.querySelector(q),f=$('#f'),J={},rp=n=>'Rp'+n.toLocaleString('id-ID'),gbr={b:'bawang.jpg',g:'geprek.jpg'};
-$('#menu').innerHTML=MENU.map(([k,n,i,h,c,g])=>`<div class="menu"><div class="foto ${g[1]?'dua':''}">${[...g].map(x=>`<img src="${gbr[x]}" alt="">`).join('')}</div><div class="isi"><small>${n}</small><b>${i}</b><span class="harga">${c?`<s>${rp(c)}</s>`:''}${rp(h)}</span></div><div class="jml"><button type="button" data-k="${k}" data-d="-1" aria-label="Kurangi ${n}">−</button><output id="o-${k}" aria-label="Jumlah ${n}">0</output><button type="button" data-k="${k}" data-d="1" aria-label="Tambah ${n}">+</button></div></div>`).join('');
+const MENU=[['p1','Paket 1','Ayam Goreng Bawang Putih',15000,0,'b'],['p2','Paket 2','Ayam Geprek Crispy',13000,0,'g'],['d1','Duet 1','2x Ayam Goreng Bawang Putih',25000,30000,'bb'],['d2','Duet 2','2x Ayam Geprek Crispy',20000,26000,'gg'],['d3','Duet 3','Bawang Putih + Geprek Crispy',23000,28000,'bg'],['a1','Ala carte 1','Ayam Goreng Bawang Putih saja',12000,0,'x'],['a2','Ala carte 2','Ayam Geprek Crispy saja',10000,0,'y']];
+const JUDUL={p1:['Paket lengkap','Dengan nasi, timun, dan sambal.'],d1:['Paket promo','Harga promo bisa berubah sewaktu-waktu.'],a1:['Ala carte','Ayam saja, tanpa nasi, timun, dan sambal.']};
+const $=q=>document.querySelector(q),f=$('#f'),J={},rp=n=>'Rp'+n.toLocaleString('id-ID'),gbr={b:'bawang.jpg',g:'geprek.jpg',x:'bawang-saja.jpg',y:'geprek-saja.jpg'};
+$('#menu').innerHTML=MENU.map(([k,n,i,h,c,g])=>`${JUDUL[k]?`<h3>${JUDUL[k][0]}<small>${JUDUL[k][1]}</small></h3>`:''}<div class="menu"><div class="foto ${g[1]?'dua':''}">${[...g].map(x=>`<img src="${gbr[x]}" alt="">`).join('')}</div><div class="isi"><small>${n}</small><b>${i}</b><span class="harga">${c?`<s>${rp(c)}</s>`:''}${rp(h)}</span></div><div class="jml"><button type="button" data-k="${k}" data-d="-1" aria-label="Kurangi ${n}">−</button><output id="o-${k}" aria-label="Jumlah ${n}">0</output><button type="button" data-k="${k}" data-d="1" aria-label="Tambah ${n}">+</button></div></div>`).join('');
 const total=()=>MENU.reduce((a,m)=>a+m[3]*(J[m[0]]||0),0);
 $('#menu').onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k;J[k]=Math.min(50,Math.max(0,(J[k]||0)+ +b.dataset.d));$('#o-'+k).textContent=J[k];$('#total').textContent=rp(total())};
 // tanggal & jam: minimal 24 jam dari sekarang, jam layanan 11.00-17.00 WITA
